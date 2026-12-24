@@ -1,18 +1,17 @@
+import { memo } from "react";
 import { Sphere } from "@react-three/drei";
 
-export default function Atom({ position, color, element, renderMode }) {
-  // assign atomic radius scale for spacefill mode
-  const vdwRadii = {
-    1: 1.2,   // H
-    6: 1.7,   // C
-    7: 1.55,  // N
-    8: 1.52,  // O
-    16: 1.80, // S
-    // fallback for others
-  };
+const VDW_RADII = {
+  1: 1.2,
+  6: 1.7,
+  7: 1.55,
+  8: 1.52,
+  16: 1.8,
+};
 
-  const baseSize = 0.4;                   // ball-stick size
-  const sfSize = (vdwRadii[element] || 1.6) * 0.25; // scaled spacefill size
+function Atom({ position, color, element, renderMode }) {
+  const baseSize = 0.4;
+  const sfSize = (VDW_RADII[element] || 1.6) * 0.25;
 
   let sphereSize = baseSize;
   let materialProps = { color };
@@ -23,7 +22,7 @@ export default function Atom({ position, color, element, renderMode }) {
   }
 
   if (renderMode === "wireframe") {
-    sphereSize = 0.15; // tiny nodes
+    sphereSize = 0.15;
     materialProps = {
       color,
       wireframe: true,
@@ -32,8 +31,10 @@ export default function Atom({ position, color, element, renderMode }) {
   }
 
   return (
-    <Sphere args={[sphereSize, 32, 32]} position={position}>
+    <Sphere args={[sphereSize, 20, 20]} position={position}>
       <meshStandardMaterial {...materialProps} />
     </Sphere>
   );
 }
+
+export default memo(Atom);

@@ -1,8 +1,9 @@
 // src/components/viewer/Bond.jsx
+import { memo } from "react";
 import { Cylinder } from "@react-three/drei";
 import * as THREE from "three";
 
-export default function Bond({ start, end, renderMode }) {
+function Bond({ start, end, renderMode }) {
   // Hide bonds entirely in spacefill mode
   if (renderMode === "spacefill") return null;
 
@@ -24,12 +25,12 @@ export default function Bond({ start, end, renderMode }) {
 
   const materialProps =
     renderMode === "wireframe"
-      ? { color: "#777", wireframe: true }
-      : { color: "#888" };
+      ? { color: "#aab9c0", wireframe: true }
+      : { color: "#aab9c0" };
 
   return (
     <Cylinder
-      args={[radius, radius, length, 12]}
+      args={[radius, radius, length, 8]}
       position={mid}
       rotation={new THREE.Euler().setFromRotationMatrix(orientation)}
     >
@@ -37,3 +38,5 @@ export default function Bond({ start, end, renderMode }) {
     </Cylinder>
   );
 }
+
+export default memo(Bond);

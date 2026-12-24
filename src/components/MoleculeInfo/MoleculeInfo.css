@@ -1,127 +1,76 @@
-/* ============================
-   Molecule Info Container
-   ============================ */
 .mol-info {
-  background: var(--background-panel, #ffffff);
-  padding: 22px;
-  border-radius: 14px;
-  margin-top: 28px;
-  width: 90%;
-  max-width: 650px;
-
-  /* Soft, elegant shadow */
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-
-  /* Slight glass effect */
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-
-  /* Smooth hydration */
-  animation: fadeIn 0.4s ease-out;
+  width: min(100%, 650px);
+  margin: 0 auto;
+  padding: 26px 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(24, 49, 60, 0.055);
 }
 
 .mol-info.empty {
+  padding: 30px;
+  color: var(--ink-muted);
   text-align: center;
-  color: var(--text-secondary);
-  padding: 30px 0;
 }
 
-/* ============================
-   Title
-   ============================ */
 .mol-title {
-  font-size: 1.5rem;
+  margin: 0 0 17px;
+  color: var(--ink);
+  font-size: 17px;
   font-weight: 700;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-
-  /* Fancy underline using theme */
-  border-bottom: 2px solid var(--primary);
-
-  background: var(--gradient2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
 }
 
-/* ============================
-   Rows
-   ============================ */
 .mol-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 10px 0;
-  padding: 6px 0;
-
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: grid;
+  grid-template-columns: minmax(135px, 0.7fr) minmax(0, 1.3fr);
+  gap: 16px;
+  margin: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(28, 59, 70, 0.075);
 }
 
 .mol-row:last-child {
-  border-bottom: none;
+  border-bottom: 0;
 }
 
-.mol-row.small {
-  font-size: 0.92rem;
-  opacity: 0.9;
-}
-
-/* ============================
-   Labels + Values
-   ============================ */
 .label {
+  color: var(--ink-muted);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--text-primary);
 }
 
 .value {
-  color: var(--secondary);
-  font-weight: 500;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
   text-align: right;
+  overflow-wrap: anywhere;
+}
 
-  max-width: 55%;
-  word-wrap: break-word;
+.value.formula {
+  color: var(--teal-dark);
+  font-size: 15px;
 }
 
 .formula sub {
-  font-size: 0.75em;
+  font-size: 0.7em;
+  line-height: 0;
 }
 
-/* ============================
-   Animations
-   ============================ */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ============================
-   Responsive Behaviour
-   ============================ */
-@media (max-width: 600px) {
+@media (max-width: 560px) {
   .mol-info {
-    padding: 18px;
-    border-radius: 12px;
-  }
-
-  .mol-title {
-    font-size: 1.3rem;
+    padding: 20px;
   }
 
   .mol-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
 
   .value {
     text-align: left;
-    max-width: 100%;
   }
 }

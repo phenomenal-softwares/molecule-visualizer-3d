@@ -1,47 +1,78 @@
 .viewer-wrapper {
   position: relative;
   width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #10222c;
+  box-shadow: 0 15px 38px rgba(12, 34, 44, 0.14);
 }
 
-/* Floating toggle button */
+.molecule-canvas {
+  width: 100% !important;
+  height: min(58vh, 540px) !important;
+  min-height: 360px;
+  background: radial-gradient(ellipse at 50% 38%, #324d5a, #07151d 76%);
+}
+
 .mode-toggle-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
-  background: #ffffffdd;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border: none;
-  padding: 10px 12px;
-  border-radius: 50%;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+  background: rgba(238, 248, 248, 0.92);
+  color: #24636a;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-  transition: transform 0.2s ease;
+  box-shadow: 0 5px 15px rgba(2, 14, 19, 0.18);
+  transition: transform 160ms ease, background 160ms ease;
 }
 
 .mode-toggle-btn:hover {
-  transform: scale(1.1);
+  transform: translateY(-2px);
+  background: #fff;
 }
 
-/* Toast */
+.mode-toggle-btn:focus-visible {
+  outline-color: #74e3d4;
+}
+
 .viewer-toast {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 20;
-  background: rgba(0, 0, 0, 0.75);
-  color: white;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  opacity: 1;
-  animation: toastFade 1.5s ease forwards;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(7, 20, 27, 0.75);
+  color: #e5f3f2;
+  font-size: 11px;
+  font-weight: 600;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: toast-appear 1.5s ease both;
 }
 
-@keyframes toastFade {
+@keyframes toast-appear {
   0% { opacity: 0; transform: translateY(-4px); }
-  10% { opacity: 1; transform: translateY(0); }
-  90% { opacity: 1; }
+  10%, 88% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-4px); }
+}
+
+@media (max-width: 600px) {
+  .molecule-canvas {
+    min-height: 310px;
+    height: 52vh !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer-toast {
+    animation: none;
+  }
 }

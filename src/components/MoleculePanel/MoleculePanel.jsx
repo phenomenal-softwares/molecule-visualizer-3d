@@ -2,51 +2,39 @@ import { useState } from "react";
 import "./MoleculePanel.css";
 
 export default function MoleculePanel({ structure, metadata }) {
-  const [tab, setTab] = useState("structure");
-  const [animating, setAnimating] = useState(false);
-  const [visibleTab, setVisibleTab] = useState("structure");
-
-  const handleTabChange = (target) => {
-    if (target === tab) return;
-
-    // Start fade-out animation
-    setAnimating(true);
-
-    setTimeout(() => {
-      // After fade-out, switch content
-      setVisibleTab(target);
-    }, 150);
-
-    setTimeout(() => {
-      // Finish with fade-in
-      setAnimating(false);
-      setTab(target);
-    }, 300);
-  };
+  const [tab, setTab] = useState(() => structure ? "structure" : "info");
 
   return (
     <div className="mol-panel">
-      {/* Tabs */}
-      <div className="mol-tabs">
+      <div className="mol-tabs" role="group" aria-label="Molecule details">
         <button
+          type="button"
           className={tab === "structure" ? "active" : ""}
-          onClick={() => handleTabChange("structure")}
+          aria-pressed={tab === "structure"}
+          disabled={!structure}
+          onClick={() => setTab("structure")}
         >
-          Structure 3D
+          3D structure
         </button>
 
         <button
+          type="button"
           className={tab === "info" ? "active" : ""}
-          onClick={() => handleTabChange("info")}
+          aria-pressed={tab === "info"}
+          disabled={!metadata}
+          onClick={() => setTab("info")}
         >
-          Information
+          Compound details
         </button>
       </div>
 
-      {/* Panel Content */}
-      <div className={`mol-content animated ${animating ? "fade-out" : "fade-in"}`}>
-        {visibleTab === "structure" && structure}
-        {visibleTab === "info" && metadata}
+      <div className="mol-content">
+        <div className={`mol-view${tab === "structure" ? " is-active" : ""}`} hidden={tab !== "structure"}>
+          {structure}
+        </div>
+        <div className={`mol-view${tab === "info" ? " is-active" : ""}`} hidden={tab !== "info"}>
+          {metadata}
+        </div>
       </div>
     </div>
   );

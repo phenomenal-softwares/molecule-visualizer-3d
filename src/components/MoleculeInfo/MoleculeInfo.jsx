@@ -1,8 +1,11 @@
 import "./MoleculeInfo.css";
 
-function formatFormula(formula) {
-  if (!formula) return "";
-  return formula.replace(/([0-9]+)/g, "<sub>$1</sub>");
+function renderFormula(formula) {
+  if (!formula) return "—";
+
+  return formula.split(/(\d+)/).map((part, index) => (
+    /^\d+$/.test(part) ? <sub key={`${part}-${index}`}>{part}</sub> : part
+  ));
 }
 
 export default function MoleculeInfo({ metadata }) {
@@ -32,10 +35,7 @@ export default function MoleculeInfo({ metadata }) {
 
       <div className="mol-row">
         <span className="label">Chemical Formula:</span>
-        <span
-          className="value"
-          dangerouslySetInnerHTML={{ __html: formatFormula(formula) }}
-        />
+        <span className="value formula">{renderFormula(formula)}</span>
       </div>
 
       <div className="mol-row">

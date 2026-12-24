@@ -1,63 +1,147 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.8);
-  display: flex;
-  justify-content: center;
-  align-items: center;
   z-index: 1000;
-  animation: fadeIn 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(11, 31, 40, 0.42);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: modal-fade 180ms ease both;
 }
 
 .modal-content {
-  background: #fff;
-  width: 90%;
-  max-width: 900px;
-  max-height: 90vh;
-  overflow-y: auto;
-  border-radius: 12px;
-  padding: 20px;
+  width: min(100%, 760px);
+  max-height: min(720px, 88vh);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 22px;
+  background: #fbfdfd;
+  box-shadow: 0 28px 80px rgba(7, 27, 36, 0.24);
+  animation: modal-rise 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .modal-header {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+  gap: 18px;
+  padding: 27px 30px 21px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-kicker {
+  margin: 0 0 7px;
+  color: var(--teal-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+
+.modal-caption {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 12px;
 }
 
 .close-btn {
-  background: none;
-  border: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink-muted);
   cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.close-btn:hover {
+  transform: rotate(4deg);
+  background: #edf7f6;
+  color: var(--teal-dark);
 }
 
 .modal-grid {
+  min-height: 0;
   display: grid;
-  height: 90vh;
-  padding: 10px;
-  overflow: scroll;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  padding: 22px 30px 30px;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .molecule-btn {
-  background: #028174;
-  color: #fff;
-  padding: 8px 12px;
-  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid rgba(32, 75, 88, 0.1);
+  border-radius: 11px;
+  background: #fff;
+  color: #38535e;
   cursor: pointer;
-  font-weight: 500;
-  transition: transform 0.15s;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
 .molecule-btn:hover {
-  transform: scale(1.05);
+  transform: translateY(-1px);
+  border-color: rgba(23, 155, 157, 0.3);
+  background: #eff9f8;
+  color: var(--teal-dark);
 }
 
-@keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 520px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .modal-content {
+    max-height: min(82vh, 700px);
+    border-radius: 20px 20px 14px 14px;
+  }
+
+  .modal-header {
+    padding: 22px 20px 17px;
+  }
+
+  .modal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 16px 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-content {
+    animation: none;
+  }
 }

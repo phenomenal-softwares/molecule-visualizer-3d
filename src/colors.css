@@ -1,22 +1,22 @@
 :root {
-  /* Primary theme colors */
-  --primary: #0288D1;       /* deep sky blue */
-  --secondary: #00BFA5;     /* teal-ish green */
-  --accent: #FFCA28;        /* gold-ish highlight */
-  --highlight: #7E57C2;     /* purple accent */
-
-  /* Text colors */
-  --text-primary: #212121;  /* almost black */
-  --text-secondary: #616161;
-
-  /* Backgrounds */
-  --background: #F5F5F5;
-
-  /* Gradients */
-  --gradient1: linear-gradient(45deg, #0288D1, #00BFA5);
-  --gradient2: linear-gradient(45deg, #7E57C2, #FFCA28);
-
-  /* Misc */
-  --transition-fast: 0.2s ease-in-out;
-  --transition-medium: 0.4s ease-in-out;
+  --page-background: #f5f8f8;
+  --surface: #ffffff;
+  --ink: #18313c;
+  --ink-muted: #70838b;
+  --teal: #179b9d;
+  --teal-dark: #137c82;
+  --brand-tint: rgba(28, 168, 166, 0.11);
+  --line: rgba(28, 59, 70, 0.09);
+  --primary: var(--teal);
+  --secondary: #20b8af;
+  --accent: #edba53;
+  --highlight: #547fbe;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --background: var(--page-background);
+  --background-panel: var(--surface);
+  --gradient1: linear-gradient(135deg, #188e9a, #39bcae);
+  --gradient2: linear-gradient(135deg, #138b91, #52baa9);
+  --transition-fast: 180ms ease;
+  --transition-medium: 320ms ease;
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { FiGrid, FiCircle, FiGitCommit } from "react-icons/fi";
@@ -7,14 +7,16 @@ import Bond from "./Bond";
 import "./viewer.css";
 
 const CPK_COLORS = {
-  1: "#FFFFFF", 2: "#C0C0C0", 3: "#AB5CF2", 4: "#00FF00",
-  5: "#FFB5B5", 6: "#000000", 7: "#3050F8", 8: "#FF0D0D",
-  9: "#90E050", 10: "#B3E3F5", 11: "#AB5CF2", 12: "#00FF00",
-  13: "#BFA6A6", 14: "#F0C8A0", 15: "#FF8000", 16: "#FFFF30",
-  17: "#1FF01F", 18: "#D9FFFF", 19: "#AB5CF2", 20: "#00FF00",
+  1: "#f1f6f8", 2: "#aab6bd", 3: "#b876e5", 4: "#57d49b",
+  5: "#f3a2a2", 6: "#91a8b5", 7: "#6686ef", 8: "#f36f70",
+  9: "#a6d968", 10: "#8fcbd8", 11: "#b876e5", 12: "#57d49b",
+  13: "#c9a5a5", 14: "#d8b69d", 15: "#ed995e", 16: "#e5d75b",
+  17: "#71cd72", 18: "#b9dcdf", 19: "#b876e5", 20: "#57d49b",
 };
 
 const RENDER_MODES = ["ballstick", "spacefill", "wireframe"];
+const EMPTY_ATOMS = [];
+const EMPTY_BONDS = [];
 const MODE_LABEL = {
   ballstick: "Ball & Stick Mode",
   spacefill: "Space-Filling Mode",
@@ -40,45 +42,52 @@ export default function MoleculeCanvas({ molecule }) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  if (!molecule || !molecule.atoms || !molecule.positions) return null;
+  const atoms = molecule?.atoms ?? EMPTY_ATOMS;
+  const bonds = molecule?.bonds ?? EMPTY_BONDS;
+  const positions = molecule?.positions;
 
-  const { atoms, bonds, positions } = molecule;
+  const atomPositions = useMemo(() => atoms.map((atom, i) => [
+    positions?.x[i],
+    positions?.y[i],
+    positions?.z[i],
+  ]), [atoms, positions]);
+  const atomIndexById = useMemo(
+    () => new Map(atoms.map((atom, index) => [atom.id, index])),
+    [atoms],
+  );
 
-  const atomPositions = atoms.map((atom, i) => [
-    positions.x[i],
-    positions.y[i],
-    positions.z[i],
-  ]);
+  if (!molecule?.atoms || !positions) return null;
 
   return (
     <div className="viewer-wrapper">
-
-      {/* Toast Notification */}
       {toast && <div className="viewer-toast">{toast}</div>}
 
-      {/* Floating Mode Button */}
-      <button className="mode-toggle-btn" onClick={toggleMode}>
+      <button
+        className="mode-toggle-btn"
+        type="button"
+        onClick={toggleMode}
+        aria-label={`Change rendering mode. Current mode: ${MODE_LABEL[renderMode]}`}
+        title={MODE_LABEL[renderMode]}
+      >
         {renderMode === "ballstick" && <FiGrid size={22} />}
         {renderMode === "spacefill" && <FiCircle size={22} />}
         {renderMode === "wireframe" && <FiGitCommit size={22} />}
       </button>
 
       <Canvas
+        className="molecule-canvas"
+        dpr={[1, 1.5]}
+        frameloop="demand"
         camera={{ position: [0, 0, 10], fov: 50 }}
-        style={{
-          width: "100%",
-          height: "500px",
-          background: "#b7b7b7",
-          borderRadius: "8px",
-        }}
+        gl={{ antialias: false, powerPreference: "low-power" }}
       >
-        <ambientLight intensity={0.4} />
-        <pointLight position={[10, 10, 10]} />
+        <ambientLight intensity={0.55} />
+        <pointLight position={[10, 10, 10]} intensity={1.5} />
+        <directionalLight position={[-8, -5, 6]} intensity={0.8} />
 
-        {/* Atoms */}
         {atoms.map((atom, i) => (
           <Atom
-            key={i}
+            key={atom.id ?? i}
             position={atomPositions[i]}
             element={atom.element}
             color={CPK_COLORS[atom.element] || "#ccc"}
@@ -86,17 +95,22 @@ export default function MoleculeCanvas({ molecule }) {
           />
         ))}
 
-        {/* Bonds */}
-        {bonds.map((bond, i) => (
-          <Bond
-            key={i}
-            start={atomPositions[atoms.findIndex(a => a.id === bond.from)]}
-            end={atomPositions[atoms.findIndex(a => a.id === bond.to)]}
-            renderMode={renderMode}
-          />
-        ))}
+        {bonds.map((bond, i) => {
+          const startIndex = atomIndexById.get(bond.from);
+          const endIndex = atomIndexById.get(bond.to);
+          if (startIndex === undefined || endIndex === undefined) return null;
 
-        <OrbitControls enablePan enableZoom />
+          return (
+            <Bond
+              key={bond.id ?? `${bond.from}-${bond.to}-${i}`}
+              start={atomPositions[startIndex]}
+              end={atomPositions[endIndex]}
+              renderMode={renderMode}
+            />
+          );
+        })}
+
+        <OrbitControls enablePan enableZoom enableDamping dampingFactor={0.08} />
       </Canvas>
     </div>
   );
