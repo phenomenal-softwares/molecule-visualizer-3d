@@ -1,69 +1,168 @@
 # Molecule Visualizer 3D
 
-A fast, elegant 3D molecule viewer built with React, Three.js, and the PubChem API.
-This application allows users to search for chemical compounds, view their 3D molecular structure in real-time, and explore essential metadata like molecular formula, weight, and IUPAC name.
-
-It’s a lightweight, science-focused tool designed for students, researchers, and anyone curious about molecular chemistry.
+Molecule Visualizer 3D is an interactive, client-side molecular explorer built with React and Three.js. It searches the PubChem REST API by molecule name or PubChem CID, retrieves compound metadata and 3D coordinates, and renders the resulting structure for exploration in the browser.
 
 ## Features
-- Smart Molecule Search
 
-Search any known compound by name (e.g., “Water”, “Aspirin”, “Caffeine”).
-The app fetches:
-Molecular Formula
-Molecular Weight
-IUPAC Name
-PubChem CID
+- Search compounds by common name or PubChem CID
+- Browse a curated collection of 49 common molecules
+- View molecular formula, molecular weight, IUPAC name, title, and PubChem CID
+- Explore 3D molecular structures with interactive rotation and zoom
+- Switch between 2D and 3D molecular views
+- Use lazy-loaded 3D rendering with demand-based animation frames
+- Experience responsive layouts, loading states, error handling, and reduced-motion support
+- Discover elements and bonds through a clear, polished molecule workspace
+- Use animated React Bits interfaces, including Aurora, Iridescence, ClickSpark, and SignalOrb effects
 
-- Real-Time 3D Visualization
+## Technology
 
-Fully interactive 3D viewer
-Rotate, zoom, and inspect atoms
-High-quality sphere + bond rendering
-Automatic scene lighting
+| Category | Technology |
+| --- | --- |
+| Frontend framework | React 18 |
+| Build tool | Vite |
+| 3D rendering | Three.js, React Three Fiber |
+| Three.js helpers | React Three Fiber Drei |
+| HTTP client | Axios and native Fetch API |
+| Icons | React Icons |
+| Styling | Plain CSS |
+| Data source | PubChem REST API |
+| Deployment | Vercel |
 
-- 50 Preloaded Molecules
-A curated A–Z list of common molecular names for quick exploration.
+## Color Palette
 
-- Clean UI With Custom Brand Colors
-Consistent global theme with:
-Deep Blue (#002247)
-Accent Aqua (#14c9cb)
-Neutral Silvers for clarity
-Soft shadows and polished component styling
-- React Bits Aurora background in the search hero
+| Role | Color |
+| --- | --- |
+| Page background | `#F5F8F8` |
+| Surface | `#FFFFFF` |
+| Primary text | `#18313C` |
+| Muted text | `#70838B` |
+| Teal | `#179B9D` |
+| Dark teal | `#137C82` |
+| Secondary teal | `#20B8AF` |
+| Accent gold | `#EDBA53` |
+| Highlight blue | `#547FBE` |
+| Deep blue | `#002247` |
+| Aqua accent | `#14C9CB` |
 
-| Category              | Technology                        |
-| --------------------- | --------------------------------- |
-| Frontend Framework    | **React 18**                      |
-| 3D Engine             | **Three.js + @react-three/fiber** |
-| Helpers / UI / Models | **@react-three/drei**             |
-| Styling               | **CSS**                            |
-| Animated UI           | **React Bits**                    |
-| API Source            | **PubChem REST API**              |
-| Deployment            | Vercel                            |
+## Dependencies
 
+### Runtime dependencies
 
-## How It Works
-1. User enters a molecule name
-2. App sends a request to the PubChem API
-3. Metadata + 3D structure come back
-4. MoleculeViewer converts atoms + bonds into 3D shapes
-5. MoleculeInfo displays human-readable chemical details
+- `@react-three/drei` - Three.js helpers and abstractions
+- `@react-three/fiber` - React renderer for Three.js
+- `axios` - HTTP requests
+- `react` - UI framework
+- `react-dom` - React browser rendering
+- `react-icons` - Icon components
+- `three` - 3D rendering engine
 
-The 3D viewer is loaded only when a molecule is requested. Its renderer uses demand-based frames and a capped pixel ratio to avoid unnecessary work.
+### Development dependencies
 
-No backend.
-No database.
-Zero server maintenance.
+- `vite` - Development server and production bundler
+- `@vitejs/plugin-react` - React and JSX support for Vite
+- `eslint` - JavaScript linting
+- `eslint-plugin-react-hooks` - React Hooks lint rules
+- `eslint-plugin-react-refresh` - React Fast Refresh lint rules
+- `shadcn` - Component registry CLI
 
-## Environment Variables
-None required.
-The project is completely client-side and uses the public PubChem API.
+Install all dependencies with:
 
+```sh
+npm install
+```
 
-## License
-MIT License — free to use, modify, and build upon.
+For this project on Vercel or in a legacy dependency environment, installation may use:
+
+```sh
+npm install --legacy-peer-deps
+```
+
+## Development
+
+Start the local development server:
+
+```sh
+npm run dev
+```
+
+Create a production build:
+
+```sh
+npm run build
+```
+
+Preview the production build locally:
+
+```sh
+npm run preview
+```
+
+Run the configured linter:
+
+```sh
+npm run lint
+```
+
+No environment variables or API keys are required. The application reads compound data directly from the public PubChem REST API. React Bits components use JavaScript and CSS variants rather than Tailwind CSS.
+
+To add or update a React Bits component from the configured registry:
+
+```sh
+npx shadcn@latest add @react-bits/<ComponentName>-JS-CSS
+```
+
+## Requirement
+
+- Node.js 18 or later
+- npm
+- A modern browser with WebGL support
+- Internet access to retrieve live compound data from PubChem
+
+## Project Structure
+
+```text
+.
+|-- public/
+|   `-- icon.webp
+|-- src/
+|   |-- api/
+|   |   `-- pubchem.js
+|   |-- assets/
+|   |-- components/
+|   |   |-- Atom/
+|   |   |-- MoleculeInfo/
+|   |   |-- MoleculeModal/
+|   |   |-- MoleculePanel/
+|   |   |-- SplashScreen/
+|   |   |-- viewer/
+|   |   |-- Aurora.jsx
+|   |   |-- ClickSpark.jsx
+|   |   |-- Iridescence.jsx
+|   |   `-- SignalOrb.jsx
+|   |-- data/
+|   |   `-- moleculeNames.js
+|   |-- pages/
+|   |   `-- Home.jsx
+|   |-- utils/
+|   |   `-- parseMolecule.js
+|   |-- App.jsx
+|   |-- colors.css
+|   |-- index.css
+|   `-- styles.css
+|-- vercel.json
+`-- vite.config.js
+```
+
+## Prospective Features
+
+- Search by chemical formula or SMILES
+- Add favorites and a searchable discovery history
+- Support higher-quality atom labels and element legends
+- Add measurements for bond lengths and bond angles
+- Save or share molecular views
+- Cache PubChem responses for faster repeated searches
+- Add accessibility controls for keyboard-only 3D navigation
+- Include additional scientific properties and compound classifications
 
 ## Authorship
 
@@ -71,15 +170,3 @@ MIT License — free to use, modify, and build upon.
 - **Company:** PHENOMENAL SOFTWARES NIG. LTD (RC 9615166)
 - **Website:** https://phenomenalproductions.com.ng
 - **Date:** December 05, 2025
-
-## React Bits
-
-React Bits components can be added from the configured registry with the shadcn CLI. This project uses the JavaScript + CSS variants (no Tailwind setup):
-
-```sh
-npx shadcn@latest add @react-bits/ClickSpark-JS-CSS
-```
-
-In VS Code, open `.vscode/mcp.json` and start the `shadcn` server to let GitHub Copilot browse and install React Bits components. Repository-specific Copilot guidance is in `.github/instructions/react-bits.instructions.md`.
-
-The search controls currently use React Bits `ClickSpark` for brief aqua star bursts on click.
