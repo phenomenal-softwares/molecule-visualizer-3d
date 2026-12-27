@@ -5,7 +5,7 @@ Molecule Visualizer 3D is an interactive, client-side molecular explorer built w
 ## Features
 
 - Search compounds by common name or PubChem CID
-- Browse a curated collection of 49 common molecules
+- Browse a curated collection of 50 common molecules with confirmed 3D structures
 - View molecular formula, molecular weight, IUPAC name, title, and PubChem CID
 - Explore 3D molecular structures with interactive rotation and zoom
 - Switch between 2D and 3D molecular views
